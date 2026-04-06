@@ -144,7 +144,7 @@ public class InterfaceGrafica extends JPanel {
         painelConfig.add(Box.createVerticalStrut(10));
         
         // Descricao do nivel atual
-        JLabel lblDescricao = new JLabel("PARAMETROS ATUAIS:");
+        JLabel lblDescricao = new JLabel("PARÂMETROS ATUAIS:");
         lblDescricao.setFont(new Font("Arial", Font.BOLD, 10));
         lblDescricao.setAlignmentX(Component.CENTER_ALIGNMENT);
         painelConfig.add(lblDescricao);
@@ -173,7 +173,7 @@ public class InterfaceGrafica extends JPanel {
         painelConfig.add(Box.createVerticalStrut(10));
         
         // Botao 100ms
-        btnVelocidade100 = new JButton("EXTREMAMENTE RAPIDO (100ms)");
+        btnVelocidade100 = new JButton("EXTREMAMENTE RÁPIDO (100ms)");
         btnVelocidade100.setFont(new Font("Arial", Font.BOLD, 9));
         btnVelocidade100.setAlignmentX(Component.CENTER_ALIGNMENT);
         btnVelocidade100.setMaximumSize(new Dimension(200, 30));
@@ -182,7 +182,7 @@ public class InterfaceGrafica extends JPanel {
         painelConfig.add(Box.createVerticalStrut(5));
         
         // Botao 500ms (padrao)
-        btnVelocidade500 = new JButton("PADRAO (500ms)");
+        btnVelocidade500 = new JButton("PADRÃO (500ms)");
         btnVelocidade500.setFont(new Font("Arial", Font.BOLD, 9));
         btnVelocidade500.setAlignmentX(Component.CENTER_ALIGNMENT);
         btnVelocidade500.setMaximumSize(new Dimension(200, 30));
@@ -221,39 +221,41 @@ public class InterfaceGrafica extends JPanel {
     //Retorna uma string com a descrição dos parâmetros atuais de cada nível de fake news, permitindo que o usuário entenda os efeitos de cada configuração e tome decisões informadas ao escolher o nível de fake news para a simulação
     private String getParametrosTexto() {
         if (Simulador.nivelFakeNews == 0) {
-            return "NIVEL: FAKE FRACA\n" +
+            return "NÍVEL: FAKE FRACA\n" +
                    "--------------------\n" +
                    "Neutro -> Desinf: 50%\n" +
                    "Neutro -> Inform: 50%\n" +
                    "Desinf -> Inform: 20%\n" +
                    "Inform -> Desinf: 0%\n" +
                    "--------------------\n" +
-                   "Informado e IMUNE\n" +
-                   "Equilibrio entre\n" +
-                   "fake e verdade";
+                   "Fake News tem\n" +
+                   "baixa influência.\n" +
+                   "Informados não podem\n"+
+                   "ser enganados";
         } else if (Simulador.nivelFakeNews == 1) {
-            return "NIVEL: FAKE COMUM\n" +
+            return "NÍVEL: FAKE COMUM\n" +
                    "--------------------\n" +
                    "Neutro -> Desinf: 80%\n" +
                    "Neutro -> Inform: 20%\n" +
                    "Desinf -> Inform: 20%\n" +
-                   "Inform -> Desinf: 0.5%\n" +
+                   "Inform -> Desinf: 0.005%\n" +
                    "--------------------\n" +
                    "Fake news tem\n" +
-                   "alta influencia\n" +
-                   "Informados raramente\n" +
-                   "sao enganados";
+                   "média influência\n" +
+                   "Informados podem ser\n" +
+                   "enganados (chance baixa)";
         } else {
-            return "NIVEL: FAKE FORTE\n" +
+            return "NÍVEL: FAKE FORTE\n" +
                    "--------------------\n" +
                    "Neutro -> Desinf: 80%\n" +
                    "Neutro -> Inform: 20%\n" +
-                   "Desinf -> Inform: 0.5%\n" +
+                   "Desinf -> Inform: 0.005%\n" +
                    "Inform -> Desinf: 10%\n" +
                    "--------------------\n" +
-                   "Dificil identificar\n" +
+                   "Fake News tem\n" +
+                   "alta influência\n" +
                    "Informados podem ser\n" +
-                   "enganados com 10%";
+                   "enganados (chance alta)";
         }
     }
     
@@ -321,41 +323,40 @@ public class InterfaceGrafica extends JPanel {
         // Exibir mensagem com detalhes dos parametros e efeitos do novo nivel de fake news para informar o usuario sobre as mudancas na simulacao, alem de pausar a simulacao se ela estiver ativa para evitar mudancas de configuracao durante a execucao, garantindo que as alteracoes sejam aplicadas de forma consistente e que o usuario tenha a oportunidade de entender as mudancas antes de retomar a simulacao
         String mensagem;
         if (nivel == 0) {
-            mensagem = "Nivel: FAKE NEWS FRACA\n\n" +
+            mensagem = "Nível: FAKE NEWS FRACA\n\n" +
                        "Parametros:\n" +
                        "- Neutro -> Desinformado: 50%\n" +
                        "- Neutro -> Informado: 50%\n" +
                        "- Desinformado -> Informado: 20%\n" +
                        "- Informado -> Desinformado: 0%\n\n" +
-                       "Efeito: Informados sao IMUNES e\n" +
-                       "ha equilibrio entre propagacao\n" +
-                       "da fake e da verdade.";
+                       "Efeito: Informados são IMUNES e\n" +
+                       "a fake news é escrachada. Difícil\n" +
+                       "de acreditar.";
         } else if (nivel == 1) {
-            mensagem = "Nivel: FAKE NEWS COMUM\n\n" +
+            mensagem = "Nível: FAKE NEWS COMUM\n\n" +
                        "Parametros:\n" +
                        "- Neutro -> Desinformado: 80%\n" +
                        "- Neutro -> Informado: 20%\n" +
                        "- Desinformado -> Informado: 20%\n" +
-                       "- Informado -> Desinformado: 0.5%\n\n" +
-                       "Efeito: Fake news tem alta\n" +
-                       "influencia sobre neutros.\n" +
-                       "Informados raramente sao\n" +
-                       "enganados (0.5%).";
+                       "- Informado -> Desinformado: 0.005%\n\n" +
+                       "Efeito: Fake news tem média\n" +
+                       "influência sobre neutros.\n" +
+                       "Informados raramente são\n" +
+                       "enganados.";
         } else {
-            mensagem = "Nivel: FAKE NEWS FORTE\n\n" +
+            mensagem = "Nível: FAKE NEWS FORTE\n\n" +
                        "Parametros:\n" +
                        "- Neutro -> Desinformado: 80%\n" +
                        "- Neutro -> Informado: 20%\n" +
-                       "- Desinformado -> Informado: 0.5%\n" +
+                       "- Desinformado -> Informado: 0.005%\n" +
                        "- Informado -> Desinformado: 10%\n\n" +
-                       "Efeito: Fake news dificil de\n" +
+                       "Efeito: Fake news difícil de\n" +
                        "identificar. Desinformados\n" +
-                       "dificilmente sao curados (0.5%).\n" +
-                       "Informados podem ser enganados\n" +
-                       "e voltar a ser desinformados (10%).";
+                       "dificilmente se informam.\n" +
+                       "Informados podem ser enganados.";
         }
         
-        JOptionPane.showMessageDialog(this, mensagem, "Configuracao Alterada", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this, mensagem, "Configuração Alterada", JOptionPane.INFORMATION_MESSAGE);
     }
     
     //Atualiza o timer com o novo intervalo de tempo, garantindo que a simulação seja executada na velocidade selecionada, e reinicia o timer se a simulação estiver ativa para aplicar a nova velocidade imediatamente, permitindo que o usuário ajuste a velocidade da simulação em tempo real sem precisar reiniciar a simulação
@@ -399,30 +400,30 @@ public class InterfaceGrafica extends JPanel {
         painelBotoes.setBackground(new Color(240, 240, 240));
         
         btnVoltar = new JButton("VOLTAR");
-        btnVoltar.setFont(new Font("Arial", Font.BOLD, 14));
+        btnVoltar.setFont(new Font("Arial", Font.BOLD, 12));
         btnVoltar.setPreferredSize(new Dimension(100, 40));
         btnVoltar.addActionListener(e -> voltarGeracao());
         
         btnPasso = new JButton("AVANCAR");
-        btnPasso.setFont(new Font("Arial", Font.BOLD, 14));
+        btnPasso.setFont(new Font("Arial", Font.BOLD, 12));
         btnPasso.setPreferredSize(new Dimension(100, 40));
         btnPasso.addActionListener(e -> avancarGeracao());
         
         btnIniciar = new JButton("INICIAR");
         btnIniciar.setBackground(new Color(100, 200, 100));
-        btnIniciar.setFont(new Font("Arial", Font.BOLD, 14));
+        btnIniciar.setFont(new Font("Arial", Font.BOLD, 12));
         btnIniciar.setPreferredSize(new Dimension(100, 40));
         btnIniciar.addActionListener(e -> iniciarSimulacao());
         
         btnPausar = new JButton("PAUSAR");
         btnPausar.setBackground(new Color(255, 200, 100));
-        btnPausar.setFont(new Font("Arial", Font.BOLD, 14));
+        btnPausar.setFont(new Font("Arial", Font.BOLD, 12));
         btnPausar.setPreferredSize(new Dimension(100, 40));
         btnPausar.addActionListener(e -> pausarSimulacao());
         btnPausar.setEnabled(false);
         
         btnReiniciar = new JButton("REINICIAR");
-        btnReiniciar.setFont(new Font("Arial", Font.BOLD, 14));
+        btnReiniciar.setFont(new Font("Arial", Font.BOLD, 12));
         btnReiniciar.setPreferredSize(new Dimension(100, 40));
         btnReiniciar.addActionListener(e -> reiniciarSimulacao());
         
@@ -440,15 +441,15 @@ public class InterfaceGrafica extends JPanel {
         painelInfo.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
         painelInfo.setBackground(new Color(50, 50, 50));
         
-        lblGeracao = new JLabel("GERACAO: 0", SwingConstants.CENTER);
+        lblGeracao = new JLabel("GERAÇÕES: 0", SwingConstants.CENTER);
         lblGeracao.setFont(new Font("Arial", Font.BOLD, 16));
         lblGeracao.setForeground(Color.WHITE);
         
-        lblDesinformados = new JLabel("DESINFORMADO: 0", SwingConstants.CENTER);
+        lblDesinformados = new JLabel("DESINFORMADOS: 0", SwingConstants.CENTER);
         lblDesinformados.setFont(new Font("Arial", Font.BOLD, 14));
         lblDesinformados.setForeground(new Color(255, 80, 80));
         
-        lblInformados = new JLabel("INFORMADO: 0", SwingConstants.CENTER);
+        lblInformados = new JLabel("INFORMADOS: 0", SwingConstants.CENTER);
         lblInformados.setFont(new Font("Arial", Font.BOLD, 14));
         lblInformados.setForeground(new Color(100, 255, 100));
         
@@ -546,9 +547,9 @@ public class InterfaceGrafica extends JPanel {
         int desinformados = grid.contarEstado(1);
         int informados = grid.contarEstado(2);
         
-        lblGeracao.setText("GERACAO: " + historico.getGeracaoAtual());
-        lblDesinformados.setText("DESINFORMADO: " + desinformados);
-        lblInformados.setText("INFORMADO: " + informados);
+        lblGeracao.setText("GERAÇÕES: " + historico.getGeracaoAtual());
+        lblDesinformados.setText("DESINFORMADOS: " + desinformados);
+        lblInformados.setText("INFORMADOS: " + informados);
     }
     
     //Atualiza o estado dos botões de controle com base no estado atual da simulação e do histórico, garantindo que os botões estejam habilitados ou desabilitados de forma apropriada para refletir as ações que o usuário pode realizar em cada momento, proporcionando uma experiência de usuário intuitiva e consistente ao interagir com a simulação, e garantindo que o usuário tenha acesso a controles claros e funcionais para manipular a simulação conforme desejado, especialmente considerando as ações de avançar, voltar, iniciar, pausar e reiniciar a simulação, que são fundamentais para a navegação pelas gerações da simulação e para o controle da execução da mesma, além de garantir que a atualização dos botões seja feita de forma eficiente para evitar problemas de desempenho ou inconsistências na interface, especialmente considerando que o estado da simulação pode mudar rapidamente dependendo das interações do usuário e do avanço automático das gerações quando a simulação está ativa
@@ -600,7 +601,7 @@ public class InterfaceGrafica extends JPanel {
         g.setFont(new Font("Arial", Font.PLAIN, 12));
         
         String[][] legendas = {
-            {"NEUTRO (0)", "Sem contato com a noticia"},
+            {"NEUTRO (0)", "Sem contato com a notícia"},
             {"DESINFORMADO (1)", "Acreditou na fake news"},
             {"INFORMADO (2)", "Sabe a verdade"}
         };
@@ -635,11 +636,11 @@ public class InterfaceGrafica extends JPanel {
         yOffset += 18;
         g.drawString("Clique DIREITO -> limpar celula", x, yOffset);
         yOffset += 18;
-        g.drawString("VOLTAR -> retroceder 1 geracao", x, yOffset);
+        g.drawString("VOLTAR -> retroceder 1 geração", x, yOffset);
         yOffset += 18;
-        g.drawString("AVANCAR -> avancar 1 geracao", x, yOffset);
+        g.drawString("AVANCAR -> avancar 1 geração", x, yOffset);
         yOffset += 18;
-        g.drawString("Niveis de Fake News -> configurar", x, yOffset);
+        g.drawString("Níveis de Fake News -> configurar", x, yOffset);
         yOffset += 18;
         g.drawString("Velocidade -> escolher tempo", x, yOffset);
     }
